@@ -23,9 +23,13 @@ uint16_t fletcher16(const uint8_t *data, size_t len) {
      *       s2 = (s2 + s1) % 255;
      *   - Return the combined 16-bit integer: (uint16_t)((s2 << 8) | s1)
      */
-    (void)data;
-    (void)len;
-    return 0;
+    uint32_t s1 = 0, s2 = 0;
+    size_t i;
+     for (i=0; i < len; i++) {
+        s1 = (s1 + data[i])%255;
+        s2 = (s2 + s1)%255;
+    }
+    return (uint16_t)((s2 << 8) | s1);
 }
 
 /* =====================================================================
