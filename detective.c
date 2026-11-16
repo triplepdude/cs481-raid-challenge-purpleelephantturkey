@@ -45,9 +45,14 @@ void recover_raid4_block(int failed_disk, int stripe, uint8_t *out_block) {
      *   Therefore, any lost disk D_i is the byte-wise XOR (^) of all OTHER
      *   healthy data disks (d != failed_disk) AND the parity disk (`disks[PARITY_DISK][stripe]`).
      */
-    (void)failed_disk;
-    (void)stripe;
     memcpy(out_block, disks[PARITY_DISK][stripe], BLOCK_SIZE);
+     for (int i=0; i < PARITY_DISK; i++) {
+        if (i != failed_disk) {
+            for (int j=0; j < BLOCK_SIZE; j++) {
+                out_block[j] ^= disks[i][stripe][j];
+            }
+        }
+    }
 }
 
 /* =====================================================================
